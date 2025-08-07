@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Battleship</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+
+        <!-- Title Screen -->
+        <div id="title-screen" class="screen active">
+            <h1>BATTLESHIP</h1>
+            <div class="setting">
+                <label for="difficulty-select">Difficulty:</label>
+                <select id="difficulty-select">
+                    <option value="easy">Easy</option>
+                    <option value="normal">Normal</option>
+                </select>
+            </div>
+            <div class="button-container">
+                <button id="play-button">Play</button>
+                <button id="settings-button">Settings</button>
+            </div>
+        </div>
+
+        <!-- Settings Screen -->
+        <div id="settings-screen" class="screen">
+            <h2>SETTINGS</h2>
+            <div class="setting">
+                <label for="grid-size-input">Grid Size (NxN):</label>
+                <input type="number" id="grid-size-input" min="5" max="15" value="10">
+            </div>
+             <p class="setting-note">Note: Changing size resets placement.</p>
+            <div class="button-container">
+                <button id="save-settings-button">Save & Back</button>
+            </div>
+        </div>
+
+        <!-- Placement Screen -->
+        <div id="placement-screen" class="screen">
+            <h2>PLACE YOUR SHIPS</h2>
+            <div class="placement-instructions">
+                Select a ship, use 'R' to rotate, click grid to place.
+            </div>
+            <div class="placement-content">
+                <div id="ship-inventory">
+                    <h3>Ships</h3>
+                    <!-- Ships will be added here by JS -->
+                </div>
+                <div class="grid-container">
+                    <div id="placement-grid" class="grid">
+                        <!-- Grid cells will be added here by JS -->
+                    </div>
+                    <button id="rotate-button">Rotate (R)</button>
+                    <button id="random-placement-button">Random Placement</button>
+                    <button id="start-game-button" disabled>Start Game</button>
+                    <button id="reset-placement-button">Reset Placement</button>
+                    <button id="back-to-title-button">Back to Title</button>
+                </div>
+            </div>
+             <div id="placement-status" class="status-message"></div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <h2>BATTLE!</h2>
+            <div id="game-status" class="status-message">Your turn!</div>
+            <div class="game-area">
+                <div class="grid-container player-grid-container">
+                    <h3>Your Waters</h3>
+                    <div id="player-grid" class="grid">
+                        <!-- Player grid cells -->
+                    </div>
+                </div>
+                <div class="grid-container ai-grid-container">
+                    <h3>Enemy Waters</h3>
+                    <div id="ai-grid" class="grid">
+                        <!-- AI grid cells -->
+                    </div>
+                </div>
+            </div>
+            <div class="button-container">
+                 <button id="play-again-button" style="display: none;">Play Again</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
